@@ -53,8 +53,6 @@
   nav { display: flex; gap: 18px; font-size: 12.5px; }
   nav a { color: var(--muted); }
   nav a:hover { color: var(--accent); text-decoration: none; }
-  nav .print-btn { color: var(--accent); cursor: pointer; background: none; border: none; font: inherit; }
-  nav .print-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   main { max-width: min(1160px, 94%); margin: 0 auto; padding: 40px 24px 72px; }
 
@@ -129,7 +127,7 @@
       --cyan: #1a1a1a; --amber: #444;
     }
     body { background: #fff; font-size: 10.5px; }
-    header, nav .print-btn { display: none; }
+    header { display: none; }
     main { max-width: none; padding: 0; }
     .hero h1 { font-size: 20px; color: #000; }
     section { margin-top: 22px; page-break-inside: avoid; }
@@ -149,7 +147,6 @@
       <a href="mailto:lotova.u.d@gmail.com">email</a>
       <a href="https://linkedin.com/in/uliana-lotova" target="_blank" rel="noopener">linkedin</a>
       <a href="Uliana-Lotova-CV.pdf" target="_blank" rel="noopener">pdf ↓</a>
-      <button class="print-btn" onclick="window.print()">print ⎙</button>
     </nav>
   </div>
 </header>
