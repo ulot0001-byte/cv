@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uliana Lotova — CV</title>
+<meta name="description" content="Uliana Lotova — Data Science & Operations Analyst. Econometrics @ Monash.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0e13;
+    --panel: #10151d;
+    --line: #1d2530;
+    --grid: rgba(126, 231, 135, 0.035);
+    --text: #c9d4e0;
+    --muted: #7d8b9d;
+    --accent: #7ee787;
+    --accent-dim: rgba(126, 231, 135, 0.12);
+    --cyan: #79c0ff;
+    --amber: #e3b341;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 44px 44px;
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ── sticky header ─────────────────────────── */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11, 14, 19, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    max-width: 880px; margin: 0 auto; padding: 14px 24px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--text); }
+  .brand .prompt { color: var(--accent); }
+  .brand .cursor { display: inline-block; width: 8px; height: 15px; background: var(--accent); vertical-align: -2px; margin-left: 2px; animation: blink 1.2s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  nav { display: flex; gap: 18px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+  nav a { color: var(--muted); }
+  nav a:hover { color: var(--accent); text-decoration: none; }
+  nav .print-btn { color: var(--accent); cursor: pointer; background: none; border: none; font: inherit; }
+  nav .print-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  main { max-width: 880px; margin: 0 auto; padding: 40px 24px 72px; }
+
+  /* ── hero ──────────────────────────────────── */
+  .hero h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; color: #eef3f8; }
+  .hero .contact { margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted); }
+  .hero .contact a { color: var(--cyan); }
+  .tagline { margin-top: 14px; font-size: 16.5px; color: var(--text); max-width: 640px; }
+  .tagline em { color: var(--accent); font-style: normal; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .stat {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+    padding: 8px 12px; color: var(--muted);
+  }
+  .stat b { color: var(--accent); font-weight: 700; }
+
+  /* ── sections ──────────────────────────────── */
+  section { margin-top: 52px; }
+  h2 {
+    font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500;
+    color: var(--accent); letter-spacing: 0.5px; margin-bottom: 18px;
+  }
+  h2::before { content: '> '; color: var(--muted); }
+  h2::after { content: ''; display: block; height: 1px; background: var(--line); margin-top: 10px; }
+
+  .entry {
+    position: relative;
+    border-left: 2px solid var(--line);
+    padding: 2px 0 6px 20px;
+    margin-bottom: 26px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .entry:hover { border-left-color: var(--accent); background: linear-gradient(90deg, var(--accent-dim), transparent 55%); }
+  .entry::before {
+    content: ''; position: absolute; left: -5px; top: 10px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--muted);
+    transition: border-color 0.2s;
+  }
+  .entry:hover::before { border-color: var(--accent); }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .role { font-weight: 600; color: #eef3f8; font-size: 15.5px; }
+  .org { color: var(--muted); font-size: 14px; }
+  .dates { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--amber); white-space: nowrap; }
+  .note { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .note::before { content: '// '; color: var(--accent); }
+  ul { list-style: none; margin-top: 8px; }
+  ul li { padding-left: 18px; position: relative; margin-bottom: 7px; font-size: 14.5px; }
+  ul li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+  ul li b { color: #eef3f8; font-weight: 600; }
+  .para { margin-top: 6px; font-size: 14.5px; }
+  .sep { color: var(--muted); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 13px; color: var(--text); transition: border-color 0.15s, color 0.15s;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+  footer {
+    max-width: 880px; margin: 0 auto; padding: 24px; border-top: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  footer .prompt { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 27px; }
+    .dates { white-space: normal; }
+  }
+
+  /* ── print: clean A4 light version ─────────── */
+  @media print {
+    :root {
+      --bg: #fff; --panel: #fff; --line: #ccc; --grid: none;
+      --text: #1a1a1a; --muted: #555; --accent: #1a1a1a; --accent-dim: transparent;
+      --cyan: #1a1a1a; --amber: #444;
+    }
+    body { background: #fff; font-size: 10.5px; }
+    header, nav .print-btn, footer { display: none; }
+    main { max-width: none; padding: 0; }
+    .hero h1 { font-size: 20px; color: #000; }
+    .stats { display: none; }
+    section { margin-top: 22px; page-break-inside: avoid; }
+    .entry:hover { background: none; }
+    .role { color: #000; }
+    a { color: inherit; }
+    .chip { border-color: #bbb; color: #333; font-size: 10px; padding: 2px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand"><span class="prompt">uliana@melbourne:~$</span> whoami<span class="cursor"></span></div>
+    <nav>
+      <a href="mailto:lotova.u.d@gmail.com">email</a>
+      <a href="https://linkedin.com/in/uliana-lotova" target="_blank" rel="noopener">linkedin</a>
+      <a href="Uliana-Lotova-CV.pdf" target="_blank" rel="noopener">pdf ↓</a>
+      <button class="print-btn" onclick="window.print()">print ⎙</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="hero">
+  <h1>Uliana Lotova</h1>
+  <div class="contact">Melbourne, Australia · <a href="mailto:lotova.u.d@gmail.com">lotova.u.d@gmail.com</a> · <a href="https://linkedin.com/in/uliana-lotova" target="_blank" rel="noopener">linkedin.com/in/uliana-lotova</a></div>
+  <p class="tagline">There's usually structure under the noise, and I dig until I find it to build <em>the simplest solution that still covers the edge cases</em>.</p>
+  <div class="stats">
+    <span class="stat"><b>95%</b> auto-match rate</span>
+    <span class="stat"><b>7,000+</b> transactions reconciled</span>
+    <span class="stat"><b>20/20</b> clients accepted</span>
+    <span class="stat"><b>WAM 90</b> at Bocconi</span>
+  </div>
+</div>
+
+<section>
+  <h2>experience</h2>
+
+  <div class="entry">
+    <div class="row"><span><span class="role">Data Science & Operations Analyst</span> <span class="sep">·</span> <span class="org">Stormrake Digital Asset Brokerage</span></span><span class="dates">Sep 2025 – Present</span></div>
+    <div class="note">Part-time during semester, full-time during university breaks</div>
+    <ul>
+      <li>Built a Python reconciliation tool for a counterparty that processed transactions in batches without transaction-level references; inferred each batch from sums within valid time windows and status sequences, auto-matching <b>95% of 7,000+ transactions</b> and flagging the rest</li>
+      <li>Built a model sizing a weekend stablecoin float for fiat-crypto trades, as an alternative to OTC quotes that priced weekend FX closures into their spreads; with no live price to benchmark against, estimated weekend FX risk from historical moves, market activity and our volumes, and retired the model when OTC spreads tightened</li>
+      <li>Architected a unified ClickHouse database with the CTO, consolidating data storage systems and isolating PII for cybersecurity; it now feeds the Grafana dashboards and LLM text analysis I built on top of it</li>
+      <li>Designed broker assignment logic across referrer rules, platform limits and jurisdictions, carrying client relationships the CRM could not see</li>
+      <li>Built a news-fetch tool tailored to each associate's interests; present new systems to the sales team and write their onboarding guides</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><span><span class="role">Strategy Mentor</span> <span class="sep">·</span> <span class="org">Impact Admissions</span></span><span class="dates">Dec 2024 – Jul 2025</span></div>
+    <ul>
+      <li>Owned 20 client engagements end-to-end: built a university-matching database and scraper to develop tailored application strategies, adapting to each client along the way; <b>all 20 were accepted</b> to their target universities</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="row"><span><span class="role">Tech Consulting Intern</span> <span class="sep">·</span> <span class="org">Paper Planes Consulting, Moscow</span></span><span class="dates">Jul – Aug 2024</span></div>
+    <ul>
+      <li>Cleaned source data, ran k-means customer segmentation and built operational Power BI dashboards for an industrial retailer</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>research & projects</h2>
+
+  <div class="entry">
+    <div class="row"><span class="role">Solar Generation Modelling, South Australia</span><span class="dates">2026 – ongoing</span></div>
+    <div class="org">Monash University · with Professors Guillaume Roger and Sergei Balakin</div>
+    <p class="para">Contributing to a project estimating how much storage South Australia needs through rare low-output stretches, to be modelled with extreme value theory on eight years of NEM data. Defined a curtailment probability indicator from plant age, owner, size and location, and estimated each plant's potential output from satellite irradiance and p90 clear-day generation, to keep curtailed days out of the tail.</p>
+  </div>
+
+  <div class="entry">
+    <div class="row"><span><span class="role">Published Writing</span> <span class="sep">·</span> <span class="org">Alts</span></span><span class="dates">2025 – 2026</span></div>
+    <ul>
+      <li>NEO: The compliant blockchain betting on China's $30T tokenization wave</li>
+      <li>Build-to-own vs build-to-rent</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>education</h2>
+
+  <div class="entry">
+    <div class="row"><span><span class="role">B.Com (Econometrics)</span> <span class="sep">·</span> <span class="org">Monash University, Melbourne</span> <span class="sep">·</span> <span class="org">WAM 79.3</span></span><span class="dates">Mar 2025 – Dec 2026</span></div>
+    <div class="note">Transferred from Bocconi University — degree to be conferred March 2027</div>
+    <p class="para">Applied, Financial & Time-Series Econometrics · Statistical Machine Learning · Optimisation · Energy Markets</p>
+  </div>
+
+  <div class="entry">
+    <div class="row"><span><span class="role">BEMACS (Econ, Management & CS)</span> <span class="sep">·</span> <span class="org">Bocconi University, Milan</span> <span class="sep">·</span> <span class="org">WAM 90 (27/30)</span></span><span class="dates">Sep 2023 – Dec 2024</span></div>
+    <p class="para">Introduction to ML · Introduction to Algorithms · Linear Algebra & Real Analysis · Statistics</p>
+  </div>
+</section>
+
+<section>
+  <h2>awards</h2>
+  <div class="entry">
+    <div class="row"><span><span class="role">Russian National Olympiad in Economics</span> <span class="sep">·</span> <span class="org">prize winner, 14th nationally</span></span><span class="dates">2022</span></div>
+  </div>
+  <div class="entry">
+    <div class="row"><span><span class="role">Russian National Olympiad in Physics</span> <span class="sep">·</span> <span class="org">finalist</span></span><span class="dates">2022</span></div>
+  </div>
+  <div class="entry">
+    <div class="row"><span><span class="role">Moscow Olympiad for School Students</span> <span class="sep">·</span> <span class="org">prize winner in physics, mathematics and economics</span></span><span class="dates">2021 – 2023</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>skills</h2>
+  <div class="chips">
+    <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">R</span><span class="chip">ClickHouse</span><span class="chip">Docker</span><span class="chip">Excel</span><span class="chip">Git</span><span class="chip">Grafana</span><span class="chip">llama.cpp</span><span class="chip">RAG</span><span class="chip">statistical modelling</span><span class="chip">NEM data</span>
+  </div>
+</section>
+
+<section>
+  <h2>interests</h2>
+  <div class="chips">
+    <span class="chip">Mahjong</span><span class="chip">Cycling</span><span class="chip">Hiking</span>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span><span class="prompt">$</span> git log --oneline -1 · last updated Dec 2025</span>
+  <span>hosted on <a href="https://github.com" target="_blank" rel="noopener">GitHub Pages</a></span>
+</footer>
+
+</body>
+</html>
