@@ -7,19 +7,19 @@
 <meta name="description" content="Uliana Lotova — Data Science & Operations Analyst. Econometrics @ Monash.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0b0e13;
-    --panel: #10151d;
-    --line: #1d2530;
-    --grid: rgba(126, 231, 135, 0.035);
-    --text: #c9d4e0;
-    --muted: #7d8b9d;
-    --accent: #7ee787;
-    --accent-dim: rgba(126, 231, 135, 0.12);
-    --cyan: #79c0ff;
-    --amber: #e3b341;
+    --bg: #242933;
+    --panel: #2b313d;
+    --line: #3b4252;
+    --grid: rgba(136, 192, 208, 0.05);
+    --text: #d8dee9;
+    --muted: #8f9cb3;
+    --accent: #88c0d0;
+    --accent-dim: rgba(136, 192, 208, 0.10);
+    --cyan: #81a1c1;
+    --amber: #ebcb8b;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -34,53 +34,47 @@
     font-size: 15px;
     line-height: 1.6;
   }
-  .mono { font-family: 'JetBrains Mono', monospace; }
   a { color: var(--cyan); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   /* ── sticky header ─────────────────────────── */
   header {
     position: sticky; top: 0; z-index: 10;
-    background: rgba(11, 14, 19, 0.85);
+    background: rgba(36, 41, 51, 0.85);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
   }
   .header-inner {
-    max-width: 880px; margin: 0 auto; padding: 14px 24px;
+    max-width: min(1160px, 94%); margin: 0 auto; padding: 14px 24px;
     display: flex; justify-content: space-between; align-items: center; gap: 16px;
     flex-wrap: wrap;
   }
-  .brand { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--text); }
-  .brand .prompt { color: var(--accent); }
-  .brand .cursor { display: inline-block; width: 8px; height: 15px; background: var(--accent); vertical-align: -2px; margin-left: 2px; animation: blink 1.2s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  nav { display: flex; gap: 18px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+  .brand { font-size: 14px; color: var(--text); }
+  nav { display: flex; gap: 18px; font-size: 12.5px; }
   nav a { color: var(--muted); }
   nav a:hover { color: var(--accent); text-decoration: none; }
   nav .print-btn { color: var(--accent); cursor: pointer; background: none; border: none; font: inherit; }
   nav .print-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-  main { max-width: 880px; margin: 0 auto; padding: 40px 24px 72px; }
+  main { max-width: min(1160px, 94%); margin: 0 auto; padding: 40px 24px 72px; }
 
   /* ── hero ──────────────────────────────────── */
   .hero h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; color: #eef3f8; }
-  .hero .contact { margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--muted); }
+  .hero .contact { margin-top: 6px; font-size: 13px; color: var(--muted); }
   .hero .contact a { color: var(--cyan); }
-  .tagline { margin-top: 14px; font-size: 16.5px; color: var(--text); max-width: 640px; }
-  .tagline em { color: var(--accent); font-style: normal; }
-  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-  .stat {
-    font-family: 'JetBrains Mono', monospace; font-size: 12px;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
-    padding: 8px 12px; color: var(--muted);
+  .tagline {
+    margin-top: 16px; display: inline-block;
+    font-size: 14px; color: #e5edf5;
+    background: var(--accent-dim); border: 1px solid var(--line);
+    border-radius: 6px; padding: 8px 18px;
+    white-space: nowrap;
   }
-  .stat b { color: var(--accent); font-weight: 700; }
-
+  .tagline em { color: var(--accent); font-style: normal; font-weight: 600; }
   /* ── sections ──────────────────────────────── */
-  section { margin-top: 52px; }
+  section { margin-top: 34px; }
   h2 {
-    font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 500;
-    color: var(--accent); letter-spacing: 0.5px; margin-bottom: 18px;
+    font-size: 17px; font-weight: 700;
+    color: #a9d8e6; letter-spacing: 0.5px; margin-bottom: 18px;
   }
   h2::before { content: '> '; color: var(--muted); }
   h2::after { content: ''; display: block; height: 1px; background: var(--line); margin-top: 10px; }
@@ -103,8 +97,8 @@
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
   .role { font-weight: 600; color: #eef3f8; font-size: 15.5px; }
   .org { color: var(--muted); font-size: 14px; }
-  .dates { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--amber); white-space: nowrap; }
-  .note { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .dates { font-size: 12px; color: var(--amber); white-space: nowrap; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .note::before { content: '// '; color: var(--accent); }
   ul { list-style: none; margin-top: 8px; }
   ul li { padding-left: 18px; position: relative; margin-bottom: 7px; font-size: 14.5px; }
@@ -115,22 +109,16 @@
 
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
-    font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+    font-size: 12.5px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
     padding: 5px 13px; color: var(--text); transition: border-color 0.15s, color 0.15s;
   }
   .chip:hover { border-color: var(--accent); color: var(--accent); }
 
-  footer {
-    max-width: 880px; margin: 0 auto; padding: 24px; border-top: 1px solid var(--line);
-    font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted);
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-  }
-  footer .prompt { color: var(--accent); }
-
   @media (max-width: 600px) {
     .hero h1 { font-size: 27px; }
     .dates { white-space: normal; }
+    .tagline { white-space: normal; font-size: 14.5px; }
   }
 
   /* ── print: clean A4 light version ─────────── */
@@ -141,10 +129,9 @@
       --cyan: #1a1a1a; --amber: #444;
     }
     body { background: #fff; font-size: 10.5px; }
-    header, nav .print-btn, footer { display: none; }
+    header, nav .print-btn { display: none; }
     main { max-width: none; padding: 0; }
     .hero h1 { font-size: 20px; color: #000; }
-    .stats { display: none; }
     section { margin-top: 22px; page-break-inside: avoid; }
     .entry:hover { background: none; }
     .role { color: #000; }
@@ -157,7 +144,7 @@
 
 <header>
   <div class="header-inner">
-    <div class="brand"><span class="prompt">uliana@melbourne:~$</span> whoami<span class="cursor"></span></div>
+    <div class="brand">Uliana Lotova</div>
     <nav>
       <a href="mailto:lotova.u.d@gmail.com">email</a>
       <a href="https://linkedin.com/in/uliana-lotova" target="_blank" rel="noopener">linkedin</a>
@@ -173,16 +160,10 @@
   <h1>Uliana Lotova</h1>
   <div class="contact">Melbourne, Australia · <a href="mailto:lotova.u.d@gmail.com">lotova.u.d@gmail.com</a> · <a href="https://linkedin.com/in/uliana-lotova" target="_blank" rel="noopener">linkedin.com/in/uliana-lotova</a></div>
   <p class="tagline">There's usually structure under the noise, and I dig until I find it to build <em>the simplest solution that still covers the edge cases</em>.</p>
-  <div class="stats">
-    <span class="stat"><b>95%</b> auto-match rate</span>
-    <span class="stat"><b>7,000+</b> transactions reconciled</span>
-    <span class="stat"><b>20/20</b> clients accepted</span>
-    <span class="stat"><b>WAM 90</b> at Bocconi</span>
-  </div>
 </div>
 
 <section>
-  <h2>experience</h2>
+  <h2>Experience</h2>
 
   <div class="entry">
     <div class="row"><span><span class="role">Data Science & Operations Analyst</span> <span class="sep">·</span> <span class="org">Stormrake Digital Asset Brokerage</span></span><span class="dates">Sep 2025 – Present</span></div>
@@ -212,7 +193,7 @@
 </section>
 
 <section>
-  <h2>research & projects</h2>
+  <h2>Research & Projects</h2>
 
   <div class="entry">
     <div class="row"><span class="role">Solar Generation Modelling, South Australia</span><span class="dates">2026 – ongoing</span></div>
@@ -221,20 +202,19 @@
   </div>
 
   <div class="entry">
-    <div class="row"><span><span class="role">Published Writing</span> <span class="sep">·</span> <span class="org">Alts</span></span><span class="dates">2025 – 2026</span></div>
+    <div class="row"><span><span class="role">Published Writing</span> <span class="sep">·</span> <span class="org"><a href="https://alts.co/" target="_blank" rel="noopener">Alts</a></span></span><span class="dates">2025 – 2026</span></div>
     <ul>
-      <li>NEO: The compliant blockchain betting on China's $30T tokenization wave</li>
-      <li>Build-to-own vs build-to-rent</li>
+      <li><a href="https://alts.co/neo-the-compliant-blockchain-betting-on-chinas-30t-tokenization-wave/" target="_blank" rel="noopener">NEO: The compliant blockchain betting on China's $30T tokenization wave</a></li>
+      <li><a href="https://altea.circle.so/c/knowledge/build-to-own-vs-build-to-rent" target="_blank" rel="noopener">Build-to-own vs build-to-rent</a></li>
     </ul>
   </div>
 </section>
 
 <section>
-  <h2>education</h2>
+  <h2>Education</h2>
 
   <div class="entry">
     <div class="row"><span><span class="role">B.Com (Econometrics)</span> <span class="sep">·</span> <span class="org">Monash University, Melbourne</span> <span class="sep">·</span> <span class="org">WAM 79.3</span></span><span class="dates">Mar 2025 – Dec 2026</span></div>
-    <div class="note">Transferred from Bocconi University — degree to be conferred March 2027</div>
     <p class="para">Applied, Financial & Time-Series Econometrics · Statistical Machine Learning · Optimisation · Energy Markets</p>
   </div>
 
@@ -245,7 +225,7 @@
 </section>
 
 <section>
-  <h2>awards</h2>
+  <h2>Awards</h2>
   <div class="entry">
     <div class="row"><span><span class="role">Russian National Olympiad in Economics</span> <span class="sep">·</span> <span class="org">prize winner, 14th nationally</span></span><span class="dates">2022</span></div>
   </div>
@@ -258,25 +238,20 @@
 </section>
 
 <section>
-  <h2>skills</h2>
+  <h2>Skills</h2>
   <div class="chips">
     <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">R</span><span class="chip">ClickHouse</span><span class="chip">Docker</span><span class="chip">Excel</span><span class="chip">Git</span><span class="chip">Grafana</span><span class="chip">llama.cpp</span><span class="chip">RAG</span><span class="chip">statistical modelling</span><span class="chip">NEM data</span>
   </div>
 </section>
 
 <section>
-  <h2>interests</h2>
+  <h2>Interests</h2>
   <div class="chips">
     <span class="chip">Mahjong</span><span class="chip">Cycling</span><span class="chip">Hiking</span>
   </div>
 </section>
 
 </main>
-
-<footer>
-  <span><span class="prompt">$</span> git log --oneline -1 · last updated Dec 2025</span>
-  <span>hosted on <a href="https://github.com" target="_blank" rel="noopener">GitHub Pages</a></span>
-</footer>
 
 </body>
 </html>
